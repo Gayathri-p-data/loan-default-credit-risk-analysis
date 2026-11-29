@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Credit Risk Prediction</title>
+<!-- Font Awesome for icons (optional: the page works without it) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===========================================================
+   Loan Credit Risk Prediction: "bank note" theme
+   =========================================================== */
+:root {
+    --ink: #14302a;
+    --ink-soft: #3f5a52;
+    --line: #9fb8b0;
+    --green: #14473c;
+    --green-deep: #0a2c25;
+    --brass: #a8701a;
+    --good: #1d6b3c;
+    --bad: #a3261c;
+    --display: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    --body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--body);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    background-color: #07231f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E %3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2305181a'/%3E%3Cstop offset='.55' stop-color='%230b3a37'/%3E%3Cstop offset='1' stop-color='%2315605a'/%3E%3C/linearGradient%3E %3CradialGradient id='glow' cx='.5' cy='1' r='.75'%3E%3Cstop offset='0' stop-color='%23e4b865' stop-opacity='.30'/%3E%3Cstop offset='1' stop-color='%23e4b865' stop-opacity='0'/%3E%3C/radialGradient%3E %3ClinearGradient id='area' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e4b865' stop-opacity='.22'/%3E%3Cstop offset='1' stop-color='%23e4b865' stop-opacity='0'/%3E%3C/linearGradient%3E %3CradialGradient id='coin' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23f8e3a6'/%3E%3Cstop offset='.55' stop-color='%23d9a93f'/%3E%3Cstop offset='1' stop-color='%238f6314'/%3E%3C/radialGradient%3E %3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Crect width='1600' height='900' fill='url(%23glow)'/%3E%3Cline x1='0' y1='110' x2='1600' y2='110' stroke='%23a5e1c3' stroke-opacity='.07'/%3E%3Cline x1='0' y1='220' x2='1600' y2='220' stroke='%23a5e1c3' stroke-opacity='.07'/%3E%3Cline x1='0' y1='330' x2='1600' y2='330' stroke='%23a5e1c3' stroke-opacity='.07'/%3E%3Cline x1='0' y1='440' x2='1600' y2='440' stroke='%23a5e1c3' stroke-opacity='.07'/%3E%3Cline x1='0' y1='550' x2='1600' y2='550' stroke='%23a5e1c3' stroke-opacity='.07'/%3E%3Cline x1='0' y1='660' x2='1600' y2='660' stroke='%23a5e1c3' stroke-opacity='.07'/%3E%3Cline x1='0' y1='770' x2='1600' y2='770' stroke='%23a5e1c3' stroke-opacity='.07'/%3E%3Cpolygon points='0,900 0,660 160,610 300,640 470,540 620,570 780,470 930,500 1090,380 1240,410 1400,290 1600,230 1600,900' fill='url(%23area)'/%3E%3Cpolyline points='0,660 160,610 300,640 470,540 620,570 780,470 930,500 1090,380 1240,410 1400,290 1600,230' fill='none' stroke='%23e4b865' stroke-opacity='.55' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='160' cy='610' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='300' cy='640' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='470' cy='540' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='620' cy='570' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='780' cy='470' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='930' cy='500' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='1090' cy='380' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='1240' cy='410' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Ccircle cx='1400' cy='290' r='7' fill='%230b3a37' stroke='%23e4b865' stroke-opacity='.7' stroke-width='3'/%3E%3Cpolygon points='1600,230 1556,226 1572,254' fill='%23e4b865' fill-opacity='.6'/%3E%3Crect x='-20' y='742' width='68' height='158' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='-20' y='742' width='68' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='13' y='708' width='3' height='34' fill='%23061f1c'/%3E%3Crect x='-11' y='758' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='5' y='758' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='21' y='758' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='37' y='758' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='5' y='780' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='37' y='780' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='-11' y='802' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='37' y='802' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='21' y='824' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='37' y='824' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='-11' y='868' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='51' y='765' width='84' height='135' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='51' y='765' width='84' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='76' y='803' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='108' y='803' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='124' y='825' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='92' y='847' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='60' y='869' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='144' y='576' width='85' height='324' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='144' y='576' width='85' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='217' y='592' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='169' y='658' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='185' y='658' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='169' y='680' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='169' y='702' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='153' y='724' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='169' y='724' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='201' y='724' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='217' y='724' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='153' y='746' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='217' y='746' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='185' y='812' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='217' y='812' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='153' y='834' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='153' y='856' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='185' y='856' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='169' y='878' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='232' y='754' width='57' height='146' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='232' y='754' width='57' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='257' y='792' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='241' y='836' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='241' y='858' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='241' y='880' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='294' y='573' width='87' height='327' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='294' y='573' width='87' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='319' y='589' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='367' y='589' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='303' y='633' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='335' y='655' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='351' y='677' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='335' y='699' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='319' y='721' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='367' y='743' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='303' y='765' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='351' y='765' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='351' y='787' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='319' y='809' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='319' y='831' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='335' y='831' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='351' y='831' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='335' y='853' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='391' y='646' width='57' height='254' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='391' y='646' width='57' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='416' y='684' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='400' y='750' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='416' y='750' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='432' y='750' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='416' y='882' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='453' y='745' width='76' height='155' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='453' y='745' width='76' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='462' y='783' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='510' y='783' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='494' y='805' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='462' y='827' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='478' y='849' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='494' y='871' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='510' y='871' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1130' y='600' width='76' height='300' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='1130' y='600' width='76' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='1167' y='566' width='3' height='34' fill='%23061f1c'/%3E%3Crect x='1187' y='616' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1155' y='638' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1171' y='638' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1187' y='638' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1155' y='704' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1171' y='704' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1187' y='704' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1171' y='726' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1187' y='726' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1139' y='770' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1155' y='770' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1171' y='770' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1139' y='792' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1155' y='792' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1139' y='814' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1171' y='814' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1155' y='836' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1139' y='858' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1155' y='858' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1171' y='858' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1211' y='693' width='62' height='207' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='1211' y='693' width='62' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='1241' y='659' width='3' height='34' fill='%23061f1c'/%3E%3Crect x='1252' y='709' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1252' y='731' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1236' y='753' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1252' y='753' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1220' y='797' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1252' y='797' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1220' y='819' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1236' y='819' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1252' y='841' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1220' y='863' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1236' y='863' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1252' y='863' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1236' y='885' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1276' y='571' width='64' height='329' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='1276' y='571' width='64' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='1307' y='537' width='3' height='34' fill='%23061f1c'/%3E%3Crect x='1301' y='587' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1317' y='587' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1285' y='609' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1285' y='631' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1285' y='675' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1317' y='675' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1301' y='719' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1317' y='741' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1301' y='785' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1317' y='785' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1301' y='807' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1301' y='851' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1343' y='716' width='78' height='184' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='1343' y='716' width='78' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='1368' y='732' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1384' y='732' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1400' y='776' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1352' y='820' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1368' y='820' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1400' y='820' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1368' y='842' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1384' y='842' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1352' y='864' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1368' y='864' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1400' y='864' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1424' y='665' width='80' height='235' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='1424' y='665' width='80' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='1481' y='681' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1433' y='703' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1449' y='703' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1465' y='703' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1465' y='725' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1433' y='747' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1465' y='769' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1481' y='769' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1449' y='791' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1433' y='813' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1449' y='813' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1465' y='835' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1481' y='835' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1449' y='857' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1465' y='857' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1506' y='678' width='88' height='222' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='1506' y='678' width='88' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='1563' y='694' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1531' y='716' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1515' y='738' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1547' y='738' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1531' y='760' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1579' y='760' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1515' y='782' width='7' height='9' fill='%23f2d48a' fill-opacity='0.8'/%3E%3Crect x='1563' y='782' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1531' y='804' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1547' y='804' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1579' y='804' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1547' y='826' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Crect x='1579' y='848' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1599' y='711' width='53' height='189' fill='%23061f1c' fill-opacity='.94'/%3E%3Crect x='1599' y='711' width='53' height='3' fill='%23a5e1c3' fill-opacity='.18'/%3E%3Crect x='1608' y='771' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1640' y='793' width='7' height='9' fill='%23f2d48a' fill-opacity='0.55'/%3E%3Crect x='1608' y='859' width='7' height='9' fill='%23f2d48a' fill-opacity='0.3'/%3E%3Cg fill='%230a2f2b' stroke='%23e4b865' stroke-opacity='.5' stroke-width='2'%3E%3Crect x='500' y='872' width='600' height='28'/%3E%3Crect x='520' y='852' width='560' height='20'/%3E%3Crect x='540' y='836' width='520' height='16'/%3E%3Crect x='562.0' y='704' width='34' height='132'/%3E%3Crect x='557.0' y='698' width='44' height='10'/%3E%3Crect x='557.0' y='832' width='44' height='6'/%3E%3Crect x='624.5' y='704' width='34' height='132'/%3E%3Crect x='619.5' y='698' width='44' height='10'/%3E%3Crect x='619.5' y='832' width='44' height='6'/%3E%3Crect x='687.0' y='704' width='34' height='132'/%3E%3Crect x='682.0' y='698' width='44' height='10'/%3E%3Crect x='682.0' y='832' width='44' height='6'/%3E%3Crect x='749.5' y='704' width='34' height='132'/%3E%3Crect x='744.5' y='698' width='44' height='10'/%3E%3Crect x='744.5' y='832' width='44' height='6'/%3E%3Crect x='812.0' y='704' width='34' height='132'/%3E%3Crect x='807.0' y='698' width='44' height='10'/%3E%3Crect x='807.0' y='832' width='44' height='6'/%3E%3Crect x='874.5' y='704' width='34' height='132'/%3E%3Crect x='869.5' y='698' width='44' height='10'/%3E%3Crect x='869.5' y='832' width='44' height='6'/%3E%3Crect x='937.0' y='704' width='34' height='132'/%3E%3Crect x='932.0' y='698' width='44' height='10'/%3E%3Crect x='932.0' y='832' width='44' height='6'/%3E%3Crect x='999.5' y='704' width='34' height='132'/%3E%3Crect x='994.5' y='698' width='44' height='10'/%3E%3Crect x='994.5' y='832' width='44' height='6'/%3E%3Crect x='530' y='666' width='540' height='34'/%3E%3Cpolygon points='520,666 800,584 1080,666'/%3E%3C/g%3E%3Ccircle cx='800' cy='637' r='20' fill='none' stroke='%23e4b865' stroke-opacity='.6' stroke-width='3'/%3E%3Ctext x='800' y='645' font-family='Georgia,serif' font-size='24' font-weight='bold' text-anchor='middle' fill='%23e4b865' fill-opacity='.7'%3E%24%3C/text%3E%3Crect x='0' y='894' width='1600' height='6' fill='%23061f1c'/%3E%3Cellipse cx='150' cy='888' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='96' y='873' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='150' cy='873' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='150' cy='873' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='96' y='858' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='150' cy='858' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='150' cy='858' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='96' y='843' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='150' cy='843' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='150' cy='843' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='96' y='828' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='150' cy='828' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='150' cy='828' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='96' y='813' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='150' cy='813' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='150' cy='813' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='96' y='798' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='150' cy='798' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='150' cy='798' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='96' y='783' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='150' cy='783' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='222' cy='888' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='168' y='873' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='222' cy='873' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='222' cy='873' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='168' y='858' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='222' cy='858' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='222' cy='858' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='168' y='843' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='222' cy='843' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='222' cy='843' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='168' y='828' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='222' cy='828' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='888' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='873' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='873' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='873' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='858' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='858' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='858' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='843' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='843' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='843' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='828' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='828' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='828' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='813' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='813' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='813' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='798' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='798' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='798' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='783' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='783' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1450' cy='783' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1396' y='768' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1450' cy='768' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1380' cy='888' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1326' y='873' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1380' cy='873' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1380' cy='873' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1326' y='858' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1380' cy='858' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cellipse cx='1380' cy='858' rx='54' ry='15' fill='%238f6314'/%3E%3Crect x='1326' y='843' width='108' height='15' fill='%23b98a26'/%3E%3Cellipse cx='1380' cy='843' rx='54' ry='15' fill='url(%23coin)' stroke='%238f6314' stroke-width='2'/%3E%3Cg opacity='0.55'%3E%3Ccircle cx='110' cy='170' r='62' fill='url(%23coin)' stroke='%238f6314' stroke-width='3'/%3E%3Ccircle cx='110' cy='170' r='46' fill='none' stroke='%238f6314' stroke-opacity='.7' stroke-width='3'/%3E%3Ctext x='110' y='191' font-family='Georgia,serif' font-size='62' font-weight='bold' text-anchor='middle' fill='%238f6314'%3E%24%3C/text%3E%3C/g%3E%3Cg opacity='0.5'%3E%3Ccircle cx='1500' cy='120' r='48' fill='url(%23coin)' stroke='%238f6314' stroke-width='3'/%3E%3Ccircle cx='1500' cy='120' r='36' fill='none' stroke='%238f6314' stroke-opacity='.7' stroke-width='3'/%3E%3Ctext x='1500' y='136' font-family='Georgia,serif' font-size='48' font-weight='bold' text-anchor='middle' fill='%238f6314'%3E%24%3C/text%3E%3C/g%3E%3Cg opacity='0.4'%3E%3Ccircle cx='330' cy='90' r='34' fill='url(%23coin)' stroke='%238f6314' stroke-width='3'/%3E%3Ccircle cx='330' cy='90' r='25' fill='none' stroke='%238f6314' stroke-opacity='.7' stroke-width='3'/%3E%3Ctext x='330' y='102' font-family='Georgia,serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%238f6314'%3E%24%3C/text%3E%3C/g%3E%3Cg opacity='0.35'%3E%3Ccircle cx='1290' cy='190' r='30' fill='url(%23coin)' stroke='%238f6314' stroke-width='3'/%3E%3Ccircle cx='1290' cy='190' r='22' fill='none' stroke='%238f6314' stroke-opacity='.7' stroke-width='3'/%3E%3Ctext x='1290' y='200' font-family='Georgia,serif' font-size='30' font-weight='bold' text-anchor='middle' fill='%238f6314'%3E%24%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.dashboard-container { display: flex; gap: 28px; width: 100%; max-width: 1150px; align-items: stretch; }
+
+.panel {
+    position: relative;
+    flex: 1;
+    padding: 34px 32px 32px;
+    background: linear-gradient(135deg, #8fcdea 0%, #f2c4c8 100%);   /* panel colour */
+    border: 1px solid #b4c4b9;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 28px 40px -16px rgba(0,0,0,0.6);
+}
+
+/* ---- Bank images inside the two panels (change opacity inside the SVG, or swap the url) ---- */
+.input-panel {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 340'%3E%3Cg opacity='.10' fill='none' stroke='%2314473c' stroke-width='5' stroke-linejoin='round'%3E %3Cpolygon points='20,110 210,28 400,110'/%3E%3Crect x='30' y='110' width='360' height='26'/%3E %3Crect x='52' y='144' width='34' height='130'/%3E%3Crect x='116' y='144' width='34' height='130'/%3E%3Crect x='180' y='144' width='34' height='130'/%3E%3Crect x='244' y='144' width='34' height='130'/%3E%3Crect x='308' y='144' width='34' height='130'/%3E %3Crect x='36' y='274' width='348' height='16'/%3E%3Crect x='20' y='290' width='380' height='18'/%3E%3Crect x='6' y='308' width='408' height='20'/%3E %3Ccircle cx='210' cy='88' r='16'/%3E%3C/g%3E%3Ctext x='210' y='94' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%2314473c' fill-opacity='.10'%3E%24%3C/text%3E%3C/svg%3E") no-repeat right 14px bottom 12px / 50%,
+        linear-gradient(135deg, #8fcdea 0%, #f2c4c8 100%);
+}
+.result-panel {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 340'%3E%3Cg opacity='.11' fill='none' stroke='%2314473c' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'%3E %3Crect x='30' y='230' width='46' height='90'/%3E%3Crect x='96' y='190' width='46' height='130'/%3E%3Crect x='162' y='150' width='46' height='170'/%3E%3Crect x='228' y='100' width='46' height='220'/%3E %3Cpolyline points='20,200 110,150 180,120 250,60 330,30'/%3E%3Cpolygon points='330,30 302,32 318,56'/%3E %3Cellipse cx='356' cy='300' rx='46' ry='13'/%3E%3Cpath d='M310,300 v-22 M402,300 v-22'/%3E%3Cellipse cx='356' cy='278' rx='46' ry='13'/%3E %3Cpath d='M310,278 v-22 M402,278 v-22'/%3E%3Cellipse cx='356' cy='256' rx='46' ry='13'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 14px bottom 12px / 46%,
+        linear-gradient(135deg, #8fcdea 0%, #f2c4c8 100%);
+}
+
+.panel::after {
+    content: ""; position: absolute; inset: 9px;
+    border: 1px solid rgba(20, 48, 42, 0.18); border-radius: 3px; pointer-events: none;
+}
+.panel-header { position: relative; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 4px double rgba(20,48,42,0.18); }
+.panel-header h2 { font-family: var(--display); font-size: 25px; margin-bottom: 4px; }
+.panel-header h2 i { color: var(--green); margin-right: 6px; font-size: 21px; }
+.panel-header p { font-size: 14px; color: var(--ink-soft); }
+.ai-badge {
+    position: absolute; top: 2px; right: 0; padding: 5px 13px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: var(--green); border: 1.5px solid var(--green); border-radius: 3px;
+}
+
+/* form */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; }
+.input-group { display: flex; flex-direction: column; }
+.input-group label { margin-bottom: 3px; font-size: 13px; color: var(--ink-soft); }
+.input-group input, .input-group select {
+    padding: 7px 2px 6px; font-family: var(--display); font-size: 18px;
+    font-variant-numeric: tabular-nums; color: var(--ink);
+    background: transparent; border: 0; border-bottom: 1.5px solid var(--line);
+    border-radius: 0; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.input-group select option { background: #eef6f9; color: var(--ink); }
+.input-group input:focus, .input-group select:focus { border-bottom-color: var(--brass); box-shadow: 0 2px 0 var(--brass); }
+.input-group input:invalid { border-bottom-color: var(--bad); }
+
+.submit-btn {
+    width: 100%; margin-top: 26px; padding: 14px;
+    font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: .4px;
+    color: #f3f8f4; background: var(--green); border: 0; border-bottom: 4px solid var(--green-deep);
+    border-radius: 4px; cursor: pointer; transition: background .15s, transform .1s, border-bottom-width .1s;
+}
+.submit-btn i { margin-right: 6px; color: #e4b865; }
+.submit-btn:hover { background: #1b5c4e; }
+.submit-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
+.submit-btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* result */
+.result-content { display: flex; flex-direction: column; justify-content: space-between; height: calc(100% - 80px); gap: 20px; }
+.status-card {
+    padding: 30px 24px 26px; text-align: center;
+    background: rgba(255,255,255,0.45); border: 1.5px dashed rgba(20,48,42,0.35); border-radius: 4px;
+}
+.status-icon { margin-bottom: 8px; font-size: 34px; color: var(--stamp, var(--brass)); }
+.status-card h3 {
+    display: inline-block; margin: 10px 0 16px; padding: 6px 20px;
+    font-family: var(--display); font-size: 26px; letter-spacing: 3px;
+    color: var(--stamp, var(--brass)); border: 4px double var(--stamp, var(--brass));
+    border-radius: 4px; transform: rotate(-4deg); background: rgba(255,255,255,0.35);
+}
+.status-card p { max-width: 300px; margin: 0 auto; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.status-card.low  { --stamp: var(--good); }
+.status-card.mod  { --stamp: var(--brass); }
+.status-card.high { --stamp: var(--bad); }
+
+.bar-wrap { margin-top: 20px; }
+.bar { height: 10px; border-radius: 5px; background: rgba(20,48,42,0.15); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--stamp, var(--brass)); transition: width .5s ease; }
+.bar-labels { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--ink-soft); }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1px solid rgba(20,48,42,0.25); }
+.metric-box { padding: 14px 8px 12px; text-align: center; border-right: 1px solid rgba(20,48,42,0.25); }
+.metric-box:last-child { border-right: 0; }
+.metric-label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--ink-soft); }
+.metric-value { font-family: var(--display); font-size: 21px; font-weight: 700; color: var(--ink); }
+.metric-value.small { font-size: 15px; line-height: 1.5; display: inline-block; }
+.footnote { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
+
+@media (max-width: 850px) { .dashboard-container { flex-direction: column; } .result-content { height: auto; } }
+@media (max-width: 520px) {
+    .panel { padding: 26px 20px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .status-card h3 { font-size: 21px; }
+    .metric-value { font-size: 17px; white-space: nowrap; }
+    .metric-value.small { white-space: normal; font-size: 13px; }
+    .metric-label { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- LEFT PANEL: Input Form -->
+    <div class="panel input-panel">
+        <div class="panel-header">
+            <h2><i class="fa-solid fa-file-invoice-dollar"></i> Applicant Parameters</h2>
+            <p>Enter the borrower and loan details</p>
+        </div>
+
+        <form id="prediction-form">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="income">Annual income</label>
+                    <input id="income" type="number" value="65000" min="1000" step="1000" required>
+                </div>
+                <div class="input-group">
+                    <label for="loan">Loan amount</label>
+                    <input id="loan" type="number" value="15000" min="500" step="500" required>
+                </div>
+                <div class="input-group">
+                    <label for="rate">Interest rate (%)</label>
+                    <input id="rate" type="number" value="12.5" min="1" max="30" step="0.1" required>
+                </div>
+                <div class="input-group">
+                    <label for="age">Age (years)</label>
+                    <input id="age" type="number" value="35" min="18" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label for="emp">Employment length (years)</label>
+                    <input id="emp" type="number" value="4" min="0" max="60" required>
+                </div>
+                <div class="input-group">
+                    <label for="cred">Credit history length (years)</label>
+                    <input id="cred" type="number" value="6" min="0" max="60" required>
+                </div>
+                <div class="input-group">
+                    <label for="home">Home ownership</label>
+                    <select id="home">
+                        <option value="MORTGAGE" selected>MORTGAGE</option>
+                        <option value="OWN">OWN</option>
+                        <option value="RENT">RENT</option>
+                        <option value="OTHER">OTHER</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="intent">Loan purpose</label>
+                    <select id="intent">
+                        <option value="DEBTCONSOLIDATION">DEBT CONSOLIDATION</option>
+                        <option value="EDUCATION">EDUCATION</option>
+                        <option value="HOMEIMPROVEMENT">HOME IMPROVEMENT</option>
+                        <option value="MEDICAL">MEDICAL</option>
+                        <option value="PERSONAL" selected>PERSONAL</option>
+                        <option value="VENTURE">VENTURE</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="grade">Loan grade</label>
+                    <select id="grade">
+                        <option>A</option><option>B</option><option selected>C</option>
+                        <option>D</option><option>E</option><option>F</option><option>G</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="pastdef">Past default on file</label>
+                    <select id="pastdef">
+                        <option value="N" selected>No</option>
+                        <option value="Y">Yes</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Credit Risk
+            </button>
+        </form>
+    </div>
+
+    <!-- RIGHT PANEL: Prediction Result -->
+    <div class="panel result-panel">
+        <div class="panel-header">
+            <h2>Prediction Result</h2>
+            <p>Model analysis &amp; risk assessment</p>
+            <div class="ai-badge"><i class="fa-solid fa-brain"></i> AI</div>
+        </div>
+
+        <div class="result-content">
+            <div>
+                <div class="status-card mod" id="status-card" aria-live="polite">
+                    <i class="fa-solid fa-triangle-exclamation status-icon" id="status-icon"></i>
+                    <div><h3 id="status-title">MODERATE RISK</h3></div>
+                    <p id="status-text"></p>
+                </div>
+                <div class="bar-wrap status-card-scope" id="bar-wrap">
+                    <div class="bar"><span id="bar-fill"></span></div>
+                    <div class="bar-labels"><span>0%</span><span>Default probability</span><span>100%</span></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">Default probability</span>
+                        <span class="metric-value" id="m-prob">0%</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Loan-to-income</span>
+                        <span class="metric-value" id="m-lti">0%</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">ML model</span>
+                        <span class="metric-value small">Logistic<br>Regression</span>
+                    </div>
+                </div>
+                <p class="footnote" style="margin-top:12px">
+                    Logistic Regression trained on 4,995 loans (test accuracy 74.37%). The dataset is balanced 50/50,
+                    so the probabilities show patterns, not real-world default rates.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* ---- Logistic Regression exported from the notebook (StandardScaler + coefficients) ---- */
+const MODEL = {"mean": [40.81506506506506, 63881.38138138138, 4.934934934934935, 11325.325325325326, 11.519281781781782, 0.2347047047047047, 7.714714714714715, 0.00975975975975976, 0.06231231231231231, 0.5432932932932933, 0.19894894894894896, 0.09234234234234234, 0.19244244244244244, 0.17492492492492492, 0.1704204204204204, 0.29204204204204204, 0.21246246246246248, 0.15340340340340342, 0.044044044044044044, 0.008758758758758759, 0.006256256256256257, 0.20445445445445445], "scale": [8.78081351337833, 39252.62044635491, 3.8112723029636846, 6879.115968333071, 3.351604543004905, 0.17323162841979192, 3.962182805762497, 0.09830822371089579, 0.24172192297473805, 0.4981221644896168, 0.3992095498119471, 0.2895086080811277, 0.39421865606441014, 0.3799028764894184, 0.37600172968238804, 0.45470153696898385, 0.4090503202624944, 0.3603759137729048, 0.20519299751280584, 0.09317748066869283, 0.07884868745839914, 0.40330240578031], "coef": [-0.019103798322390977, -0.1635327664622648, -0.16261689334700163, 0.0287598070798879, 0.2838967734310143, 1.045961199896394, -2.044401531307928e-06, 0.1049780109415272, -0.21174489818253098, 0.45263481566216784, -0.22082008736012107, -0.06557716915629519, -0.05197131237732453, -0.08442507040707448, -0.21545600092902645, 0.021207587858297402, 0.22215645020058095, 0.5861565450123563, 0.4303350080769108, 0.2555965894130631, 0.26249995822170896, 0.15053959690686916], "intercept": 0.0886557866541525};
+
+/* feature order = the order of X.columns in the notebook */
+function buildFeatures(v) {
+    return [
+        v.age, v.income, v.emp, v.loan, v.rate, v.loan / v.income, v.cred,
+        v.home === "OTHER", v.home === "OWN", v.home === "RENT",
+        v.intent === "EDUCATION", v.intent === "HOMEIMPROVEMENT", v.intent === "MEDICAL",
+        v.intent === "PERSONAL", v.intent === "VENTURE",
+        v.grade === "B", v.grade === "C", v.grade === "D", v.grade === "E", v.grade === "F", v.grade === "G",
+        v.pastdef === "Y"
+    ].map(Number);
+}
+
+function predictProbability(v) {
+    const x = buildFeatures(v);
+    let z = MODEL.intercept;
+    for (let i = 0; i < x.length; i++) {
+        z += MODEL.coef[i] * ((x[i] - MODEL.mean[i]) / MODEL.scale[i]);
+    }
+    return 1 / (1 + Math.exp(-z));          // sigmoid
+}
+
+const $ = id => document.getElementById(id);
+
+function readForm() {
+    return {
+        income: parseFloat($("income").value), loan: parseFloat($("loan").value),
+        rate: parseFloat($("rate").value), age: parseFloat($("age").value),
+        emp: parseFloat($("emp").value), cred: parseFloat($("cred").value),
+        home: $("home").value, intent: $("intent").value,
+        grade: $("grade").value, pastdef: $("pastdef").value
+    };
+}
+
+function render() {
+    const v = readForm();
+    const p = predictProbability(v);
+    const pct = p * 100;
+
+    let level, title, icon, text;
+    if (pct < 40) {
+        level = "low"; title = "LOW RISK"; icon = "fa-circle-check";
+        text = "This profile looks safe. The model expects the loan to be paid back.";
+    } else if (pct < 60) {
+        level = "mod"; title = "MODERATE RISK"; icon = "fa-triangle-exclamation";
+        text = "Mixed signals. The model is unsure, so a manual review is suggested.";
+    } else {
+        level = "high"; title = "HIGH RISK"; icon = "fa-circle-xmark";
+        text = "This profile looks risky. The model expects the customer to default.";
+    }
+
+    const card = $("status-card");
+    card.className = "status-card " + level;
+    $("bar-wrap").style.setProperty("--stamp", getComputedStyle(card).getPropertyValue("--stamp"));
+    $("status-icon").className = "fa-solid " + icon + " status-icon";
+    $("status-title").textContent = title;
+    $("status-text").textContent = text;
+    $("m-prob").textContent = pct.toFixed(1) + "%";
+    $("m-lti").textContent = (v.loan / v.income * 100).toFixed(1) + "%";
+    $("bar-fill").style.width = pct.toFixed(1) + "%";
+}
+
+$("prediction-form").addEventListener("submit", e => { e.preventDefault(); render(); });
+render();
+</script>
+</body>
+</html>
