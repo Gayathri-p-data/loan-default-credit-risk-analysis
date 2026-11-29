@@ -23,6 +23,6 @@ Kaggle credit risk data: 4,995 loans after cleaning, 12 columns. The target is `
 ![Customer Profile](Dashboards/customer-profile.png)
 
 ## Files
-- [SQL queries](https://github.com/Gayathri-p-data/loan-default-credit-risk-analysis/tree/main/SQL%20Queries)
-- [Python notebook](https://github.com/Gayathri-p-data/loan-default-credit-risk-analysis/tree/main/Python)
-- [Predictor web page (live)](https://gayathri-p-data.github.io/loan-default-credit-risk-analysis/UI/)
+- [SQL queries](SQL %20Queries/)
+- [Python notebook](Python/)
+- [Predictor web page](UI/)
